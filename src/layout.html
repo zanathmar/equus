@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#312a24">
+<title>Equus · Arabian Horse</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<canvas aria-label="Interactive 3D Arabian horse. Drag to orbit, scroll to zoom or tap the horse to get its attention." tabindex="0"></canvas>
+<div class="vignette"></div>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="equus" viewBox="0 0 56 54">
+    <path d="M30.2 50C19 47.9 11.5 42.1 11 34.5c-.3-5.1 2.5-9.8 8.7-15C11.6 21.6 6.3 26 5 31.4 2.8 17.2 19.5 6 32 8.1L31.2 2l6.1 6.4 4.9-4.7-1.3 9 2.4 3.7-.3 3.8 9.6 12.6-1.2 5.6-5.6 1.2-5-4.6c-4.4-.3-9.2-2.5-11.6-4.6-3.1 8.3-3 14.6 1 19.6Z" stroke-width="2.05"/>
+    <path d="M37.3 8.4C22.8 10.8 23.6 22.9 13 25M28.9 30.5c-4.7-3.1-2.9-8.4-1.6-10.4M37 19.6l2 1.1m9.1 11.6.5 1M29.7 49.4c-9.1-7.2-11.1-14.5-9.4-19.1M30 10c-9.2-.1-17.1 5.2-19.8 9.7" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16.5 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m2.8-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><path d="M4.7 6.9H7l1.7-2.6h6.6L17 6.9h2.3a2.7 2.7 0 0 1 2.7 2.7v7.5a2.7 2.7 0 0 1-2.7 2.7H4.7A2.7 2.7 0 0 1 2 17.1V9.6a2.7 2.7 0 0 1 2.7-2.7Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 10A8.5 8.5 0 1 1 5.4 18M3.5 4.6V10H9"/></symbol>
+  <symbol id="spin" viewBox="0 0 24 24"><path d="M5.6 16.9C3.4 16 2 14.7 2 13c0-2.7 4.6-5 10-5s10 2.3 10 5c0 2.4-3.5 4.4-8.6 4.9m2.8-3.2-3.3 3.2 3.1 2.9"/><path d="M12 4v8"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5.7V18.3M15.5 5.7V18.3" stroke-width="3.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.9 19 12 6.8 19.1Z" fill="currentColor"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" stroke-width="2"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 11.2v5.2m0-9.1v.3" stroke-width="2.1"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.1" y="1.7" width="13.8" height="20.6" rx="6.9"/><path d="M12 6v3.6"/></symbol>
+</svg>
+<header>
+  <div class="brand"><svg><use href="#equus"/></svg>EQUUS</div>
+  <div class="actions">
+    <button id="audio" class="round" aria-label="Enable sound" aria-pressed="false"><svg><use href="#muted"/></svg></button>
+    <button id="photo" class="round" aria-label="Save image"><svg><use href="#picture"/></svg></button>
+    <button id="fullscreen" class="round" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="tools" role="group" aria-label="Camera controls">
+    <div class="glass zoom">
+      <button id="closer" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+      <button id="further" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+    </div>
+    <button class="round" id="orbit" aria-label="Auto orbit" aria-pressed="false"><svg><use href="#spin"/></svg></button>
+    <button class="round" id="home" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+  </div>
+  <div class="identity">
+    <div class="breed"><h1>Arabian</h1><button id="about" aria-label="About and controls"><svg><use href="#info"/></svg></button></div>
+    <div class="coats" role="group" aria-label="Coat color">
+      <button class="coat silver" aria-label="Dapple grey" aria-pressed="true"></button>
+      <button class="coat red" aria-label="Chestnut" aria-pressed="false"></button>
+      <button class="coat brown" aria-label="Bay" aria-pressed="false"></button>
+      <button class="coat coal" aria-label="Black" aria-pressed="false"></button>
+      <span id="color" aria-live="polite">Dapple grey</span>
+    </div>
+  </div>
+  <div class="transport">
+    <div class="bar glass">
+      <button id="toggle" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+      <div class="gaits" role="group" aria-label="Movement">
+        <button aria-pressed="true">Idle</button><button aria-pressed="false">Walk</button><button aria-pressed="false">Trot</button><button aria-pressed="false">Gallop</button>
+      </div>
+      <div class="rate">
+        <button id="speed" aria-label="Playback speed" aria-expanded="false" aria-controls="rates"><span>1×</span><svg><use href="#chevron"/></svg></button>
+        <div id="rates" class="glass" role="group" aria-label="Playback speed" hidden>
+          <button data-rate=".25">0.25×</button><button data-rate=".5">0.5×</button><button data-rate=".75">0.75×</button><button data-rate="1" aria-pressed="true">1×</button><button data-rate="1.5">1.5×</button><button data-rate="2">2×</button>
+        </div>
+      </div>
+    </div>
+    <div class="hint"><svg><use href="#mouse"/></svg>Drag to orbit<i></i>Scroll to zoom<i></i>Click horse to interact</div>
+  </div>
+</main>
+<dialog id="aboutDialog" aria-labelledby="details">
+  <button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+  <div class="kicker">EQUUS</div>
+  <h2 id="details">Arabian</h2>
+  <p>Look for the curved profile, arched neck and high tail. Click the horse to get its attention, or double-click a spot to look closer.</p>
+  <dl>
+    <dt>Orbit</dt><dd>Drag or arrow keys</dd>
+    <dt>Zoom</dt><dd>Scroll, pinch or + / −</dd>
+    <dt>Pan</dt><dd>Shift + drag or two fingers</dd>
+    <dt>Reset view</dt><dd>R</dd>
+    <dt>Play or pause</dt><dd>Space</dd>
+    <dt>Choose movement</dt><dd>1 – 4</dd>
+    <dt>Show or hide controls</dt><dd>H</dd>
+  </dl>
+  <p class="credits">Horse adapted from <a target="_blank" rel="noopener" href="https://grab3d.com/models/animals/arabian-horse/">Grab3D</a>. Ground by <a target="_blank" rel="noopener" href="https://polyhaven.com/a/dry_ground_rocks">Rob Tuytel, Poly Haven</a>. Both CC0. Panorama generated with AI. Rendered in Three.js.</p>
+</dialog>
+<div role="status" id="notice"></div>
+<div id="loading"><svg><use href="#equus"/></svg><div id="status">Loading Equus</div></div>
+<!--BUNDLE-->
+</body></html>
