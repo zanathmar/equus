@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+/arabian.glb
+/*.jpg
+!/Equus-preview.jpg
+/photo.png
+/touch.png
